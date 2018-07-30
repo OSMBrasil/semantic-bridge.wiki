@@ -9,4 +9,7 @@ conforme dicas de https://help.openstreetmap.org/questions/65020/
 );     
 out meta;
 ```
+Basta aplicar [URL encode](https://www.urlencoder.org/) e concatenar à URL `http://overpass-api.de/api/interpreter?data=`.  
+
+Neste caso resultou em [neste link](http://overpass-api.de/api/interpreter?data=%5Bout%3Acsv%28%3A%3Atype%2C%3A%3Aid%2Cwikidata%2Cname%29%5D%0D%0A%5Bbbox%3A-53.4586819217%2C-44.2249978644%2C-19.6496386376%2C-25.7428965187%5D%3B%0D%0A%28%20%20node%5Bwikidata%5D%3B%0D%0A%20%20%20way%5Bwikidata%5D%3B%20%20%0D%0A%20%20%20relation%5Bwikidata%5D%3B%20%20%0D%0A%29%3B%20%20%20%20%20%0D%0Aout%20meta%3B).
 
