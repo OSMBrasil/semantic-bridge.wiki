@@ -1,3 +1,15 @@
+new
+```sparQL
+SELECT DISTINCT ?qid ?osm_relid ?itemLabel WHERE {
+  ?item wdt:P402 _:b0.
+  ?item wdt:P17 wd:Q155.
+  BIND(STRAFTER(STR(?item), "http://www.wikidata.org/entity/") AS ?qid)
+  OPTIONAL { ?item wdt:P1448 ?name. }
+  OPTIONAL { ?item wdt:P402 ?osm_relid .}
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,[AUTO_LANGUAGE]". }
+}
+ORDER BY ?qid
+```
 
 ## Dumps
 Em portugues seria:
