@@ -1,11 +1,16 @@
-new
+## Preservação
+Ver também https://www.w3.org/TR/sparql11-query/#propertypaths  e https://stackoverflow.com/q/51660914/287948
+
 ```sparQL
-SELECT DISTINCT ?qid ?osm_relid ?itemLabel WHERE {
-  ?item wdt:P402 _:b0.
-  ?item wdt:P17 wd:Q155.
+SELECT DISTINCT ?qid ?osm_relid ?wgs84 ?codIBGE ?itemLabel 
+WHERE {
+  ?item wdt:P625 _:b0.
+  ?item wdt:P31*/wdt:P279*/wdt:P17 wd:Q155.
   BIND(STRAFTER(STR(?item), "http://www.wikidata.org/entity/") AS ?qid)
   OPTIONAL { ?item wdt:P1448 ?name. }
   OPTIONAL { ?item wdt:P402 ?osm_relid .}
+  OPTIONAL { ?item wdt:P625 ?wgs84 .}  
+  OPTIONAL { ?item wdt:P1585 ?codIBGE .}
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en,[AUTO_LANGUAGE]". }
 }
 ORDER BY ?qid
