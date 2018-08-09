@@ -1,3 +1,5 @@
+Important! https://github.com/EdwardBetts/osm-wikidata
+
 ## Preservação
 Ver também https://www.w3.org/TR/sparql11-query/#propertypaths  e https://stackoverflow.com/q/51660914/287948
 
