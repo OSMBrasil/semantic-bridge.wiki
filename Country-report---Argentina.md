@@ -1,4 +1,4 @@
-**Argentina** is the [`Q414` Wikidata item](https://www.wikidata.org/wiki/Q414) and the **`AR`** ISO abbreviation. 
+**Argentina** is the [`Q414` Wikidata item](https://www.wikidata.org/wiki/Q414) and the **`AR`** ISO abbreviation. Database dumps collected in July 2018.
 
 ## Wikidata dumps
 ...
@@ -6,7 +6,7 @@
 ## OSM dumps
 [OSM sources at *geofabrik.de*](https://download.geofabrik.de/south-america/argentina.html).
 
-The filtered elements with the [`wikidata` tag](https://wiki.openstreetmap.org/wiki/Key:wikidata) (a Wikidata-ID value `wd_id`), in July 2018, showed the foloweing profile, about "**direct use** of the wikidata-tag". 
+The filtered elements with the [`wikidata` tag](https://wiki.openstreetmap.org/wiki/Key:wikidata) (a Wikidata-ID value `wd_id`) showed the foloweing profile, about "**direct use** of the wikidata-tag". 
 
  element_type | Elements with wd_id | With distinct wd_id | % distincts 
 --------------|---------------------|---------------------|-------------
