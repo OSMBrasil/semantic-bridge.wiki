@@ -32,9 +32,14 @@ Way (`w`) and relation (`r`) elements with members that have wikidata-tag, repre
 ## Prepare
 Procedures described by [simple-osmWd2csv](https://github.com/OSMBrasil/simple-osmWd2csv):
 
-1. `wget https://download.geofabrik.de/south-america/argentina-latest.osm.pbf`
-2. `osmium tags-filter argentina-latest.osm.pbf nwr/wikidata -o AR_wd.osm`
-3. `sh src/step1-osmWd2csv_pre.sh < AR_wd.osm | php src/step2-osmWd2csv.php > AR_wd.raw.csv`
-4. `psql -U postgres work < src/step0-osmWd_lib.sql` 
-5. `psql -U postgres work < src/step3-osmWd_parseRaw.sql`
+```sh
+wget https://download.geofabrik.de/south-america/argentina-latest.osm.pbf
 
+osmium tags-filter argentina-latest.osm.pbf nwr/wikidata -o AR_wd.osm
+
+sh src/step1-osmWd2csv_pre.sh < AR_wd.osm | php src/step2-osmWd2csv.php > /tmp/AR_wd.raw.csv
+
+psql -U postgres work < src/step0-osmWd_lib.sql
+
+psql -U postgres work < src/step3-osmWd_parseRaw.sql
+```
