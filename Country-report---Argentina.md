@@ -1,0 +1,39 @@
+[Argentina](https://www.wikidata.org/wiki/Q414): ISO `AR`, [sources](https://download.geofabrik.de/south-america/argentina.html).
+
+The filtered elements with the [`wikidata` tag](https://wiki.openstreetmap.org/wiki/Key:wikidata) (a Wikidata-ID value `wd_id`), in July 2018, showed the foloweing profile, about "**direct use** of the wikidata-tag". 
+
+ element_type | Elements with wd_id | With distinct wd_id | % distincts 
+--------------|---------------------|---------------------|-------------
+ n            |                6362 |                5733 |          90
+ r            |                2965 |                2827 |          95
+ w            |                1089 |                 787 |          72
+
+
+Way (`w`) and relation (`r`) elements with members that have wikidata-tag, represents indirect use. The "feature type" is expressed by [`type`](https://wiki.openstreetmap.org/wiki/Key:type) and [`higthway`](https://wiki.openstreetmap.org/wiki/Key:highway) tags, splitting the profile:
+
+ osm_type |   feature_type   | n_direct | n_total | Directs 
+----------|------------------|----------|---------|---------
+ n        |                  |     6360 |    6360 | 100%
+ r        | boundary         |     2343 |    2748 | 85%
+ r        | multipolygon     |      322 |     323 | 100%
+ r        | route            |      205 |     235 | 87%
+ r        | waterway         |       64 |      64 | 100%
+ r        | public_transport |       14 |      14 | 100%
+ r        | route_master     |        8 |       8 | 100%
+ w        |                  |     1010 |   29617 | 3%
+ w        | trunk            |       38 |    7434 | 1%
+ w        | primary          |       25 |    7109 | 0%
+ w        | secondary        |       14 |    4156 | 0%
+ w        | residential      |        1 |    4467 | 0%
+ w        | motorway         |        0 |    1999 | 0%
+ w        | tertiary         |        0 |    1877 | 0%
+
+## Prepare
+Procedures described by [simple-osmWd2csv](https://github.com/OSMBrasil/simple-osmWd2csv):
+
+1. `wget https://download.geofabrik.de/south-america/argentina-latest.osm.pbf`
+2. `osmium tags-filter argentina-latest.osm.pbf nwr/wikidata -o AR_wd.osm`
+3. `sh src/step1-osmWd2csv_pre.sh < AR_wd.osm | php src/step2-osmWd2csv.php > AR_wd.raw.csv`
+4. `psql -U postgres work < src/step0-osmWd_lib.sql` 
+5. `psql -U postgres work < src/step3-osmWd_parseRaw.sql`
+
