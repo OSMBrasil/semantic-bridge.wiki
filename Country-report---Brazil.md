@@ -10,9 +10,9 @@ The filtered elements with the [`wikidata` tag](https://wiki.openstreetmap.org/w
 
  element_type | Elements with wd_id | With distinct wd_id | % distincts 
 --------------|---------------------|---------------------|-------------
- n            |                6362 |                5733 |          90
- r            |                2965 |                2827 |          95
- w            |                1089 |                 787 |          72
+ n            |                4168 |                4044 |          97
+ r            |                6099 |                6025 |          99
+ w            |                1568 |                1110 |          71
 
 The most common reason for `wd_id` duplication is by tagging fragments, that is, the parts instead the whole. The most common element type edited with this part/whole confusion is *way* element (`w`).
 
@@ -20,20 +20,30 @@ Way (`w`) and relation (`r`) elements with members that have wikidata-tag, repre
 
  osm_type |   feature_type   | n_direct | n_total | Directs 
 ----------|------------------|----------|---------|---------
- n        |                  |     6360 |    6360 | 100%
- r        | boundary         |     2343 |    2748 | 85%
- r        | multipolygon     |      322 |     323 | 100%
- r        | route            |      205 |     235 | 87%
- r        | waterway         |       64 |      64 | 100%
- r        | public_transport |       14 |      14 | 100%
- r        | route_master     |        8 |       8 | 100%
- w        |                  |     1010 |   29617 | 3%
- w        | trunk            |       38 |    7434 | 1%
- w        | primary          |       25 |    7109 | 0%
- w        | secondary        |       14 |    4156 | 0%
- w        | residential      |        1 |    4467 | 0%
- w        | motorway         |        0 |    1999 | 0%
- w        | tertiary         |        0 |    1877 | 0%
+ n        |                  |     4166 |    4166 | 100%
+ n        | fixed_point      |        1 |       1 | 100%
+ n        | triangulation    |        1 |       1 | 100%
+ n        | enforcement      |        0 |      10 | 0%
+ r        | boundary         |     5302 |    5331 | 99%
+ r        | multipolygon     |      428 |     433 | 99%
+ r        | route            |      167 |     186 | 90%
+ r        | waterway         |      117 |     117 | 100%
+ r        | public_transport |       58 |      58 | 100%
+ r        | route_master     |       17 |      17 | 100%
+ r        | site             |        3 |       3 | 100%
+ r        | watershed        |        1 |       2 | 50%
+ w        |                  |     1248 |   49375 | 3%
+ w        | primary          |      119 |   10353 | 1%
+ w        | trunk            |       94 |    2299 | 4%
+ w        | waterway         |       28 |      62 | 45%
+ w        | secondary        |       21 |    1810 | 1%
+ w        | service          |       15 |     165 | 9%
+ w        | tertiary         |       14 |    1441 | 1%
+ w        | motorway         |       13 |    3900 | 0%
+ w        | residential      |       12 |     643 | 2%
+ w        | boundary         |        2 |       8 | 25%
+ w        | path             |        0 |      25 | 0%
+ w        | track            |        0 |      47 | 0%
 
 ## Prepare
 Procedures described by [simple-osmWd2csv](https://github.com/OSMBrasil/simple-osmWd2csv):
