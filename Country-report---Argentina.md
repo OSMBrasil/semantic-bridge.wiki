@@ -8,6 +8,7 @@ The filtered elements with the [`wikidata` tag](https://wiki.openstreetmap.org/w
  r            |                2965 |                2827 |          95
  w            |                1089 |                 787 |          72
 
+The most common reason for `wd_id` duplication is by tagging fragments, that is, the parts instead the whole. The most common element type edited with this part/whole confusion is *way* element (`w`).
 
 Way (`w`) and relation (`r`) elements with members that have wikidata-tag, represents indirect use. The "feature type" is expressed by [`type`](https://wiki.openstreetmap.org/wiki/Key:type) and [`higthway`](https://wiki.openstreetmap.org/wiki/Key:highway) tags, splitting the profile:
 
